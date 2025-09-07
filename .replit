@@ -1,7 +1,6 @@
 run = "npm start"
 entrypoint = "server.js"
 hidden = [".config", "package-lock.json"]
-modules = ["nodejs-14", "web", "bash"]
 
 [languages]
 
@@ -25,7 +24,7 @@ PATH = "/home/runner/$REPL_SLUG/.config/npm/node_global/bin:/home/runner/$REPL_S
 npm_config_prefix = "/home/runner/$REPL_SLUG/.config/npm/node_global"
 
 [nix]
-channel = "stable-25_05"
+channel = "stable-22_11"
 
 [debugger]
 support = true
