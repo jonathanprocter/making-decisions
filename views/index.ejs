@@ -1,0 +1,124 @@
+<%- include('layout', { body: ` 
+    <!-- Hero Section -->
+    <div class="relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="text-center">
+                <h1 class="text-5xl font-bold text-gray-900 mb-6">
+                    Make Better Decisions,
+                    <span class="gradient-text">Reduce Overwhelm</span>
+                </h1>
+                <p class="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+                    50 proven decision-making frameworks to help you think clearly, 
+                    make confident choices, and overcome analysis paralysis.
+                </p>
+                <div class="flex justify-center space-x-4">
+                    <a href="/quick-start" class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-3 rounded-lg font-semibold hover:shadow-lg">
+                        Quick Decision Helper
+                    </a>
+                    <a href="/models" class="bg-white text-gray-700 px-8 py-3 rounded-lg font-semibold border border-gray-300 hover:border-gray-400">
+                        Explore All Models
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Grid -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">
+            Decision Frameworks by Category
+        </h2>
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <% Object.values(categories).forEach(category => { %>
+                <div class="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow p-6 border border-gray-100 card-hover">
+                    <div class="text-4xl mb-4"><%= category.icon %></div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">
+                        <%= category.name %>
+                    </h3>
+                    <p class="text-gray-600 text-sm mb-4">
+                        <%= category.description %>
+                    </p>
+                    <a href="/models?category=<%= category.id %>" class="text-<%= category.color %>-600 hover:text-<%= category.color %>-700 font-medium text-sm">
+                        Explore Models →
+                    </a>
+                </div>
+            <% }); %>
+        </div>
+    </div>
+
+    <!-- Popular Models -->
+    <div class="bg-white/50 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">
+                Most Popular Decision Models
+            </h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <% featuredModels.forEach(model => { %>
+                    <div class="bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow p-6 card-hover">
+                        <div class="flex items-center mb-4">
+                            <span class="text-3xl mr-3"><%= model.icon %></span>
+                            <h3 class="text-xl font-semibold text-gray-900">
+                                <%= model.name %>
+                            </h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">
+                            <%= model.description %>
+                        </p>
+                        <a href="/model/<%= model.id %>" class="text-blue-600 hover:text-blue-700 font-medium">
+                            Use Now →
+                        </a>
+                    </div>
+                <% }); %>
+            </div>
+        </div>
+    </div>
+
+    <!-- Benefits Section -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">
+            Why Use Decision Frameworks?
+        </h2>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="text-center">
+                <div class="text-4xl mb-4">🧠</div>
+                <h3 class="text-xl font-semibold mb-2">Clear Thinking</h3>
+                <p class="text-gray-600">Structure your thoughts and see all angles of a decision</p>
+            </div>
+            <div class="text-center">
+                <div class="text-4xl mb-4">⚡</div>
+                <h3 class="text-xl font-semibold mb-2">Faster Decisions</h3>
+                <p class="text-gray-600">Stop overthinking and make confident choices quickly</p>
+            </div>
+            <div class="text-center">
+                <div class="text-4xl mb-4">✨</div>
+                <h3 class="text-xl font-semibold mb-2">Better Outcomes</h3>
+                <p class="text-gray-600">Use proven methods that lead to better results</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="bg-gradient-to-r from-blue-600 to-purple-600 py-16">
+        <div class="max-w-4xl mx-auto text-center px-4">
+            <h2 class="text-3xl font-bold text-white mb-4">
+                Ready to Make Better Decisions?
+            </h2>
+            <p class="text-blue-100 text-lg mb-8">
+                <% if (user) { %>
+                    Start using our decision frameworks to bring clarity to your choices
+                <% } else { %>
+                    Create a free account to save your decisions and track your progress
+                <% } %>
+            </p>
+            <% if (user) { %>
+                <a href="/quick-start" class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-50 inline-block">
+                    Start Now
+                </a>
+            <% } else { %>
+                <a href="/register" class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-50 inline-block">
+                    Sign Up Free
+                </a>
+            <% } %>
+        </div>
+    </div>
+`}) %>

@@ -1,0 +1,52 @@
+<%- include('layout', { body: `
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h1 class="text-4xl font-bold text-gray-900 mb-8">All Decision Models</h1>
+        
+        <!-- Category Filter -->
+        <div class="mb-8 flex flex-wrap gap-2">
+            <a href="/models" class="px-4 py-2 rounded-lg <%= !selectedCategory ? 'bg-blue-600 text-white' : 'bg-white text-gray-700 hover:bg-gray-100' %>">
+                All Models
+            </a>
+            <% Object.values(categories).forEach(category => { %>
+                <a href="/models?category=<%= category.id %>" 
+                   class="px-4 py-2 rounded-lg <%= selectedCategory === category.id ? 'bg-blue-600 text-white' : 'bg-white text-gray-700 hover:bg-gray-100' %>">
+                    <%= category.icon %> <%= category.name %>
+                </a>
+            <% }); %>
+        </div>
+        
+        <!-- Models Grid -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <% models.forEach(model => { %>
+                <div class="bg-white rounded-lg shadow-sm hover:shadow-md transition-all p-6 card-hover">
+                    <div class="flex items-start mb-4">
+                        <span class="text-3xl mr-3"><%= model.icon %></span>
+                        <div class="flex-1">
+                            <h3 class="text-xl font-semibold text-gray-900 mb-1">
+                                <%= model.name %>
+                            </h3>
+                            <span class="inline-block px-2 py-1 text-xs font-medium bg-blue-100 text-blue-700 rounded">
+                                <%= model.structure %>
+                            </span>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">
+                        <%= model.description %>
+                    </p>
+                    <p class="text-sm text-gray-500 mb-4">
+                        <strong>Purpose:</strong> <%= model.purpose %>
+                    </p>
+                    <a href="/model/<%= model.id %>" class="inline-block w-full text-center bg-gradient-to-r from-blue-600 to-purple-600 text-white py-2 rounded-lg hover:shadow-lg">
+                        Use This Model
+                    </a>
+                </div>
+            <% }); %>
+        </div>
+        
+        <% if (models.length === 0) { %>
+            <div class="text-center py-12">
+                <p class="text-gray-600">No models found in this category.</p>
+            </div>
+        <% } %>
+    </div>
+`}) %>

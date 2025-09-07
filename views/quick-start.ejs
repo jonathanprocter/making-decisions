@@ -1,0 +1,151 @@
+<%- include('layout', { body: `
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h1 class="text-4xl font-bold text-gray-900 mb-8 text-center">Quick Decision Helper</h1>
+        
+        <div class="bg-white rounded-xl shadow-lg p-8">
+            <p class="text-gray-700 mb-6">
+                Answer a few quick questions and we'll recommend the best decision-making model for your situation.
+            </p>
+
+            <form id="quick-helper-form" class="space-y-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        What type of decision are you facing?
+                    </label>
+                    <select name="decisionType" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" required>
+                        <option value="">Select...</option>
+                        <option value="personal">Personal life choice</option>
+                        <option value="career">Career decision</option>
+                        <option value="business">Business/project decision</option>
+                        <option value="relationship">Relationship decision</option>
+                        <option value="financial">Financial decision</option>
+                        <option value="time">Time management issue</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        How urgent is this decision?
+                    </label>
+                    <select name="urgency" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" required>
+                        <option value="">Select...</option>
+                        <option value="today">Need to decide today</option>
+                        <option value="week">Within a week</option>
+                        <option value="month">Within a month</option>
+                        <option value="no-deadline">No specific deadline</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        What's making this decision difficult? (check all that apply)
+                    </label>
+                    <div class="space-y-2">
+                        <label class="flex items-center">
+                            <input type="checkbox" name="challenges" value="too-many-options" class="mr-2 rounded text-blue-600">
+                            <span>Too many options</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="challenges" value="unclear-priorities" class="mr-2 rounded text-blue-600">
+                            <span>Unclear priorities</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="challenges" value="emotional" class="mr-2 rounded text-blue-600">
+                            <span>Emotional attachment</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="challenges" value="risk" class="mr-2 rounded text-blue-600">
+                            <span>Risk and uncertainty</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="challenges" value="others" class="mr-2 rounded text-blue-600">
+                            <span>Impact on others</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="challenges" value="resources" class="mr-2 rounded text-blue-600">
+                            <span>Limited resources</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        How many people are affected by this decision?
+                    </label>
+                    <select name="impact" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" required>
+                        <option value="">Select...</option>
+                        <option value="just-me">Just me</option>
+                        <option value="family">Me and my family</option>
+                        <option value="team">My team/department</option>
+                        <option value="organization">Entire organization</option>
+                        <option value="many">Many people/stakeholders</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 px-6 rounded-lg font-semibold hover:shadow-lg">
+                    Get Model Recommendation
+                </button>
+            </form>
+
+            <div id="recommendation" class="mt-8 hidden">
+                <!-- Recommendation will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('quick-helper-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const challenges = [];
+            formData.getAll('challenges').forEach(c => challenges.push(c));
+            
+            const data = {
+                decisionType: formData.get('decisionType'),
+                urgency: formData.get('urgency'),
+                challenges: challenges,
+                impact: formData.get('impact')
+            };
+            
+            const recDiv = document.getElementById('recommendation');
+            recDiv.classList.remove('hidden');
+            recDiv.innerHTML = '<p class="text-gray-700 animate-pulse">Finding the best model for you...</p>';
+            
+            try {
+                const response = await fetch('/api/quick-recommend', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await response.json();
+                const model = result.recommendation;
+                
+                recDiv.innerHTML = \`
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Recommended Model</h3>
+                    <div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg p-6">
+                        <div class="flex items-center mb-4">
+                            <span class="text-4xl mr-4">\${model.icon}</span>
+                            <div>
+                                <h4 class="text-xl font-semibold text-gray-900">\${model.name}</h4>
+                                <p class="text-gray-600">\${model.purpose}</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 mb-4">\${model.description}</p>
+                        <div class="flex space-x-4">
+                            <a href="/model/\${model.id}" class="bg-blue-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-blue-700">
+                                Use This Model
+                            </a>
+                            <button onclick="location.reload()" class="text-gray-600 hover:text-gray-800 font-medium">
+                                Try Again
+                            </button>
+                        </div>
+                    </div>
+                \`;
+            } catch (error) {
+                recDiv.innerHTML = '<p class="text-red-600">An error occurred. Please try again.</p>';
+            }
+        });
+    </script>
+`}) %>
