@@ -1,0 +1,12 @@
+# Robots.txt for Decision Maker Pro
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /login
+Disallow: /register
+
+# Sitemap location
+Sitemap: /sitemap.xml

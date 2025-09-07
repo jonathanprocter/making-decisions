@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decision Maker Pro - Design Preview</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #3b82f6;
+            --primary-purple: #9333ea;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-purple) 100%);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .preview-section {
+            margin-bottom: 4rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .preview-header {
+            background: #f9fafb;
+            padding: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <div class="gradient-bg text-white p-8 text-center">
+        <h1 class="text-4xl font-bold mb-2">Decision Maker Pro - Design Preview</h1>
+        <p class="text-xl opacity-90">Visual mockups of the application interface</p>
+    </div>
+
+    <div class="container mx-auto px-4 py-8 max-w-7xl">
+        
+        <!-- 1. Homepage Preview -->
+        <div class="preview-section bg-white">
+            <div class="preview-header">
+                <h2 class="text-xl font-bold flex items-center">
+                    <i class="fas fa-home mr-2 text-blue-500"></i>
+                    Homepage
+                </h2>
+            </div>
+            <div class="p-0">
+                <!-- Navigation -->
+                <nav class="gradient-bg text-white px-6 py-4">
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-brain text-2xl"></i>
+                            <span class="text-xl font-bold">Decision Maker Pro</span>
+                        </div>
+                        <div class="flex space-x-6">
+                            <a href="#" class="hover:text-blue-200">Home</a>
+                            <a href="#" class="hover:text-blue-200">Models</a>
+                            <a href="#" class="hover:text-blue-200">Quick Start</a>
+                            <a href="#" class="hover:text-blue-200">Login</a>
+                        </div>
+                    </div>
+                </nav>
+                
+                <!-- Hero Section -->
+                <div class="px-8 py-16 text-center">
+                    <h1 class="text-5xl font-bold mb-4 gradient-text">Master Your Decisions</h1>
+                    <p class="text-xl text-gray-600 mb-8">50 proven decision-making frameworks from The Decision Book</p>
+                    <div class="flex justify-center gap-4">
+                        <button class="gradient-bg text-white px-8 py-3 rounded-lg font-semibold hover:opacity-90">
+                            Get Started Free
+                        </button>
+                        <button class="border-2 border-blue-500 text-blue-500 px-8 py-3 rounded-lg font-semibold hover:bg-blue-50">
+                            View All Models
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Feature Cards -->
+                <div class="px-8 pb-16 grid md:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-lg shadow-lg card-hover transition-all">
+                        <div class="text-blue-500 text-3xl mb-4">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">50+ Models</h3>
+                        <p class="text-gray-600">Complete collection of decision frameworks from the bestselling book</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg card-hover transition-all">
+                        <div class="text-purple-500 text-3xl mb-4">
+                            <i class="fas fa-save"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Save Decisions</h3>
+                        <p class="text-gray-600">Store and track all your important decisions in one place</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg card-hover transition-all">
+                        <div class="text-green-500 text-3xl mb-4">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Track Progress</h3>
+                        <p class="text-gray-600">Monitor outcomes and learn from your decision history</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Models Grid Preview -->
+        <div class="preview-section bg-white">
+            <div class="preview-header">
+                <h2 class="text-xl font-bold flex items-center">
+                    <i class="fas fa-th mr-2 text-purple-500"></i>
+                    All Models Page
+                </h2>
+            </div>
+            <div class="p-6">
+                <!-- Search and Filters -->
+                <div class="mb-6">
+                    <div class="flex gap-4 mb-4">
+                        <input type="text" placeholder="Search models..." class="flex-1 px-4 py-2 border rounded-lg">
+                        <button class="px-6 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">
+                            <i class="fas fa-search mr-2"></i>Search
+                        </button>
+                    </div>
+                    <div class="flex gap-2 flex-wrap">
+                        <button class="px-4 py-2 bg-blue-100 text-blue-700 rounded-lg">All Categories</button>
+                        <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200">How to improve myself</button>
+                        <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200">How to understand myself</button>
+                        <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200">Work better with others</button>
+                        <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200">Make better decisions</button>
+                    </div>
+                </div>
+                
+                <!-- Category: How to improve myself -->
+                <div class="mb-8">
+                    <h3 class="text-2xl font-bold mb-4 text-blue-600">
+                        <i class="fas fa-arrow-up mr-2"></i>How to improve myself
+                    </h3>
+                    <div class="grid md:grid-cols-4 gap-4">
+                        <div class="bg-blue-50 border-2 border-blue-200 p-4 rounded-lg hover:shadow-lg transition-all cursor-pointer">
+                            <i class="fas fa-chart-pie text-blue-500 text-2xl mb-2"></i>
+                            <h4 class="font-bold">SWOT Analysis</h4>
+                            <p class="text-sm text-gray-600 mt-1">Analyze strengths & weaknesses</p>
+                        </div>
+                        <div class="bg-blue-50 border-2 border-blue-200 p-4 rounded-lg hover:shadow-lg transition-all cursor-pointer">
+                            <i class="fas fa-tasks text-blue-500 text-2xl mb-2"></i>
+                            <h4 class="font-bold">Eisenhower Matrix</h4>
+                            <p class="text-sm text-gray-600 mt-1">Prioritize by urgency</p>
+                        </div>
+                        <div class="bg-blue-50 border-2 border-blue-200 p-4 rounded-lg hover:shadow-lg transition-all cursor-pointer">
+                            <i class="fas fa-bullseye text-blue-500 text-2xl mb-2"></i>
+                            <h4 class="font-bold">SMART Goals</h4>
+                            <p class="text-sm text-gray-600 mt-1">Set achievable objectives</p>
+                        </div>
+                        <div class="bg-blue-50 border-2 border-blue-200 p-4 rounded-lg hover:shadow-lg transition-all cursor-pointer">
+                            <i class="fas fa-route text-blue-500 text-2xl mb-2"></i>
+                            <h4 class="font-bold">Morphological Box</h4>
+                            <p class="text-sm text-gray-600 mt-1">Explore all possibilities</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Category: How to better understand myself -->
+                <div class="mb-8">
+                    <h3 class="text-2xl font-bold mb-4 text-green-600">
+                        <i class="fas fa-user-circle mr-2"></i>How to better understand myself
+                    </h3>
+                    <div class="grid md:grid-cols-4 gap-4">
+                        <div class="bg-green-50 border-2 border-green-200 p-4 rounded-lg hover:shadow-lg transition-all cursor-pointer">
+                            <i class="fas fa-window-restore text-green-500 text-2xl mb-2"></i>
+                            <h4 class="font-bold">Johari Window</h4>
+                            <p class="text-sm text-gray-600 mt-1">Self-awareness tool</p>
+                        </div>
+                        <div class="bg-green-50 border-2 border-green-200 p-4 rounded-lg hover:shadow-lg transition-all cursor-pointer">
+                            <i class="fas fa-circle-notch text-green-500 text-2xl mb-2"></i>
+                            <h4 class="font-bold">Flow Model</h4>
+                            <p class="text-sm text-gray-600 mt-1">Find your optimal state</p>
+                        </div>
+                        <div class="bg-green-50 border-2 border-green-200 p-4 rounded-lg hover:shadow-lg transition-all cursor-pointer">
+                            <i class="fas fa-exchange-alt text-green-500 text-2xl mb-2"></i>
+                            <h4 class="font-bold">Feedback Model</h4>
+                            <p class="text-sm text-gray-600 mt-1">Give & receive feedback</p>
+                        </div>
+                        <div class="bg-green-50 border-2 border-green-200 p-4 rounded-lg hover:shadow-lg transition-all cursor-pointer">
+                            <i class="fas fa-mountain text-green-500 text-2xl mb-2"></i>
+                            <h4 class="font-bold">Mountain Model</h4>
+                            <p class="text-sm text-gray-600 mt-1">Overcome challenges</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. SWOT Analysis Detail Preview -->
+        <div class="preview-section bg-white">
+            <div class="preview-header">
+                <h2 class="text-xl font-bold flex items-center">
+                    <i class="fas fa-chart-pie mr-2 text-green-500"></i>
+                    Model Detail Page - SWOT Analysis
+                </h2>
+            </div>
+            <div class="p-6">
+                <!-- Breadcrumb -->
+                <div class="text-sm text-gray-600 mb-4">
+                    <a href="#" class="text-blue-500 hover:underline">Home</a> /
+                    <a href="#" class="text-blue-500 hover:underline">Models</a> /
+                    <span>SWOT Analysis</span>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- Main Content -->
+                    <div class="md:col-span-2">
+                        <h1 class="text-3xl font-bold mb-4">SWOT Analysis</h1>
+                        <p class="text-gray-600 mb-6">
+                            SWOT Analysis is a strategic planning technique used to help identify strengths, weaknesses, 
+                            opportunities, and threats related to business competition or project planning.
+                        </p>
+                        
+                        <!-- SWOT Grid -->
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div class="bg-green-50 p-4 rounded-lg border-2 border-green-200">
+                                <h3 class="font-bold text-green-700 mb-2">
+                                    <i class="fas fa-plus-circle mr-1"></i>Strengths
+                                </h3>
+                                <textarea class="w-full p-2 border rounded" rows="4" placeholder="What are your advantages?"></textarea>
+                            </div>
+                            <div class="bg-red-50 p-4 rounded-lg border-2 border-red-200">
+                                <h3 class="font-bold text-red-700 mb-2">
+                                    <i class="fas fa-minus-circle mr-1"></i>Weaknesses
+                                </h3>
+                                <textarea class="w-full p-2 border rounded" rows="4" placeholder="What could you improve?"></textarea>
+                            </div>
+                            <div class="bg-blue-50 p-4 rounded-lg border-2 border-blue-200">
+                                <h3 class="font-bold text-blue-700 mb-2">
+                                    <i class="fas fa-lightbulb mr-1"></i>Opportunities
+                                </h3>
+                                <textarea class="w-full p-2 border rounded" rows="4" placeholder="What opportunities are available?"></textarea>
+                            </div>
+                            <div class="bg-orange-50 p-4 rounded-lg border-2 border-orange-200">
+                                <h3 class="font-bold text-orange-700 mb-2">
+                                    <i class="fas fa-exclamation-triangle mr-1"></i>Threats
+                                </h3>
+                                <textarea class="w-full p-2 border rounded" rows="4" placeholder="What threats could harm you?"></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="block font-bold mb-2">Decision Title</label>
+                            <input type="text" class="w-full p-2 border rounded-lg" placeholder="Name your decision...">
+                        </div>
+                        
+                        <button class="gradient-bg text-white px-8 py-3 rounded-lg font-semibold hover:opacity-90 w-full">
+                            <i class="fas fa-chart-line mr-2"></i>Analyze Decision
+                        </button>
+                    </div>
+                    
+                    <!-- Sidebar -->
+                    <div>
+                        <div class="bg-gray-50 p-4 rounded-lg mb-4">
+                            <h3 class="font-bold mb-3">How to Use</h3>
+                            <ol class="text-sm space-y-2 text-gray-600">
+                                <li>1. List internal strengths</li>
+                                <li>2. Identify weaknesses</li>
+                                <li>3. Find external opportunities</li>
+                                <li>4. Recognize potential threats</li>
+                                <li>5. Analyze the complete picture</li>
+                            </ol>
+                        </div>
+                        
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <h3 class="font-bold mb-3">Related Models</h3>
+                            <div class="space-y-2">
+                                <a href="#" class="block text-blue-600 hover:underline text-sm">
+                                    <i class="fas fa-tasks mr-1"></i>Eisenhower Matrix
+                                </a>
+                                <a href="#" class="block text-blue-600 hover:underline text-sm">
+                                    <i class="fas fa-chart-bar mr-1"></i>BCG Matrix
+                                </a>
+                                <a href="#" class="block text-blue-600 hover:underline text-sm">
+                                    <i class="fas fa-balance-scale mr-1"></i>Pro-Con List
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. User Dashboard Preview -->
+        <div class="preview-section bg-white">
+            <div class="preview-header">
+                <h2 class="text-xl font-bold flex items-center">
+                    <i class="fas fa-tachometer-alt mr-2 text-indigo-500"></i>
+                    User Dashboard
+                </h2>
+            </div>
+            <div class="p-6">
+                <div class="grid md:grid-cols-4 gap-6">
+                    <!-- Sidebar -->
+                    <div class="md:col-span-1">
+                        <div class="bg-gradient-to-br from-blue-500 to-purple-600 text-white p-6 rounded-lg mb-4">
+                            <div class="text-center">
+                                <div class="w-20 h-20 bg-white rounded-full mx-auto mb-3 flex items-center justify-center">
+                                    <i class="fas fa-user text-3xl text-blue-500"></i>
+                                </div>
+                                <h3 class="font-bold text-lg">Demo User</h3>
+                                <p class="text-sm opacity-90">demo@example.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h4 class="font-bold mb-3">Statistics</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Total Decisions</span>
+                                    <span class="font-bold">12</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Completed</span>
+                                    <span class="font-bold text-green-600">8</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">In Progress</span>
+                                    <span class="font-bold text-yellow-600">4</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Models Used</span>
+                                    <span class="font-bold">5</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Main Content -->
+                    <div class="md:col-span-3">
+                        <div class="flex justify-between items-center mb-4">
+                            <h2 class="text-2xl font-bold">My Decisions</h2>
+                            <button class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">
+                                <i class="fas fa-plus mr-2"></i>New Decision
+                            </button>
+                        </div>
+                        
+                        <!-- Filters -->
+                        <div class="flex gap-2 mb-4">
+                            <select class="px-4 py-2 border rounded-lg">
+                                <option>All Status</option>
+                                <option>Completed</option>
+                                <option>In Progress</option>
+                            </select>
+                            <select class="px-4 py-2 border rounded-lg">
+                                <option>All Models</option>
+                                <option>SWOT Analysis</option>
+                                <option>Eisenhower Matrix</option>
+                            </select>
+                            <input type="text" placeholder="Search decisions..." class="flex-1 px-4 py-2 border rounded-lg">
+                        </div>
+                        
+                        <!-- Decision Cards -->
+                        <div class="space-y-4">
+                            <div class="bg-white border rounded-lg p-4 hover:shadow-lg transition-all">
+                                <div class="flex justify-between items-start mb-2">
+                                    <div>
+                                        <h3 class="font-bold text-lg">Career Change Decision</h3>
+                                        <p class="text-sm text-gray-600">SWOT Analysis • Created 2 days ago</p>
+                                    </div>
+                                    <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-semibold">
+                                        Completed
+                                    </span>
+                                </div>
+                                <p class="text-gray-700 mb-3">Evaluating whether to switch from marketing to software development</p>
+                                <div class="flex justify-between items-center">
+                                    <div class="flex gap-2">
+                                        <span class="px-2 py-1 bg-red-100 text-red-700 rounded text-xs">High Priority</span>
+                                        <span class="px-2 py-1 bg-gray-100 text-gray-700 rounded text-xs">Career</span>
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <button class="text-blue-500 hover:text-blue-700">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="text-green-500 hover:text-green-700">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="text-red-500 hover:text-red-700">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white border rounded-lg p-4 hover:shadow-lg transition-all">
+                                <div class="flex justify-between items-start mb-2">
+                                    <div>
+                                        <h3 class="font-bold text-lg">Investment Portfolio Strategy</h3>
+                                        <p class="text-sm text-gray-600">Risk-Return Analysis • Created 1 week ago</p>
+                                    </div>
+                                    <span class="px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full text-sm font-semibold">
+                                        In Progress
+                                    </span>
+                                </div>
+                                <p class="text-gray-700 mb-3">Deciding on investment allocation for retirement planning</p>
+                                <div class="flex justify-between items-center">
+                                    <div class="flex gap-2">
+                                        <span class="px-2 py-1 bg-yellow-100 text-yellow-700 rounded text-xs">Medium Priority</span>
+                                        <span class="px-2 py-1 bg-gray-100 text-gray-700 rounded text-xs">Finance</span>
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <button class="text-blue-500 hover:text-blue-700">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="text-green-500 hover:text-green-700">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="text-red-500 hover:text-red-700">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Mobile Preview -->
+        <div class="preview-section bg-white">
+            <div class="preview-header">
+                <h2 class="text-xl font-bold flex items-center">
+                    <i class="fas fa-mobile-alt mr-2 text-pink-500"></i>
+                    Mobile Responsive View
+                </h2>
+            </div>
+            <div class="p-6 bg-gray-100">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Phone View -->
+                    <div>
+                        <h3 class="text-center font-bold mb-4">Phone (375px)</h3>
+                        <div class="mx-auto" style="width: 375px; border: 16px solid #333; border-radius: 36px; overflow: hidden;">
+                            <div class="bg-white">
+                                <!-- Mobile Header -->
+                                <div class="gradient-bg text-white p-4 flex justify-between items-center">
+                                    <i class="fas fa-bars text-xl"></i>
+                                    <span class="font-bold">Decision Maker</span>
+                                    <i class="fas fa-user-circle text-xl"></i>
+                                </div>
+                                
+                                <!-- Mobile Content -->
+                                <div class="p-4">
+                                    <h2 class="text-xl font-bold mb-4">Quick Actions</h2>
+                                    <div class="grid grid-cols-2 gap-3 mb-6">
+                                        <button class="bg-blue-100 p-4 rounded-lg text-center">
+                                            <i class="fas fa-plus text-blue-500 text-2xl mb-2"></i>
+                                            <div class="text-sm font-semibold">New Decision</div>
+                                        </button>
+                                        <button class="bg-purple-100 p-4 rounded-lg text-center">
+                                            <i class="fas fa-th text-purple-500 text-2xl mb-2"></i>
+                                            <div class="text-sm font-semibold">All Models</div>
+                                        </button>
+                                    </div>
+                                    
+                                    <h3 class="font-bold mb-3">Recent Decisions</h3>
+                                    <div class="space-y-3">
+                                        <div class="bg-gray-50 p-3 rounded-lg">
+                                            <div class="flex justify-between items-start mb-1">
+                                                <h4 class="font-semibold text-sm">Career Change</h4>
+                                                <span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded">Done</span>
+                                            </div>
+                                            <p class="text-xs text-gray-600">SWOT Analysis • 2 days ago</p>
+                                        </div>
+                                        <div class="bg-gray-50 p-3 rounded-lg">
+                                            <div class="flex justify-between items-start mb-1">
+                                                <h4 class="font-semibold text-sm">Investment Strategy</h4>
+                                                <span class="text-xs bg-yellow-100 text-yellow-700 px-2 py-1 rounded">Active</span>
+                                            </div>
+                                            <p class="text-xs text-gray-600">Risk Analysis • 1 week ago</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Mobile Bottom Nav -->
+                                <div class="border-t bg-white p-3">
+                                    <div class="flex justify-around">
+                                        <button class="text-blue-500 text-center">
+                                            <i class="fas fa-home text-xl mb-1"></i>
+                                            <div class="text-xs">Home</div>
+                                        </button>
+                                        <button class="text-gray-500 text-center">
+                                            <i class="fas fa-th text-xl mb-1"></i>
+                                            <div class="text-xs">Models</div>
+                                        </button>
+                                        <button class="text-gray-500 text-center">
+                                            <i class="fas fa-bolt text-xl mb-1"></i>
+                                            <div class="text-xs">Quick</div>
+                                        </button>
+                                        <button class="text-gray-500 text-center">
+                                            <i class="fas fa-user text-xl mb-1"></i>
+                                            <div class="text-xs">Profile</div>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Tablet View -->
+                    <div>
+                        <h3 class="text-center font-bold mb-4">Tablet (768px)</h3>
+                        <div class="mx-auto border-8 border-gray-800 rounded-lg overflow-hidden" style="width: 100%; max-width: 768px;">
+                            <div class="bg-white">
+                                <!-- Tablet Header -->
+                                <div class="gradient-bg text-white p-4">
+                                    <div class="flex justify-between items-center">
+                                        <div class="flex items-center space-x-3">
+                                            <i class="fas fa-brain text-2xl"></i>
+                                            <span class="text-lg font-bold">Decision Maker Pro</span>
+                                        </div>
+                                        <div class="flex space-x-4">
+                                            <a href="#" class="hover:text-blue-200">Models</a>
+                                            <a href="#" class="hover:text-blue-200">Dashboard</a>
+                                            <i class="fas fa-user-circle text-xl"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Tablet Content -->
+                                <div class="p-6">
+                                    <h2 class="text-2xl font-bold mb-4">Popular Models</h2>
+                                    <div class="grid grid-cols-3 gap-4">
+                                        <div class="bg-blue-50 p-4 rounded-lg text-center hover:shadow-lg transition-all">
+                                            <i class="fas fa-chart-pie text-blue-500 text-3xl mb-2"></i>
+                                            <h4 class="font-bold text-sm">SWOT Analysis</h4>
+                                        </div>
+                                        <div class="bg-green-50 p-4 rounded-lg text-center hover:shadow-lg transition-all">
+                                            <i class="fas fa-tasks text-green-500 text-3xl mb-2"></i>
+                                            <h4 class="font-bold text-sm">Eisenhower Matrix</h4>
+                                        </div>
+                                        <div class="bg-purple-50 p-4 rounded-lg text-center hover:shadow-lg transition-all">
+                                            <i class="fas fa-bullseye text-purple-500 text-3xl mb-2"></i>
+                                            <h4 class="font-bold text-sm">SMART Goals</h4>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Summary -->
+        <div class="bg-gradient-to-br from-blue-500 to-purple-600 text-white p-8 rounded-lg mt-8">
+            <h2 class="text-2xl font-bold mb-4">Design Summary</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="font-bold mb-2">Visual Design Elements</h3>
+                    <ul class="space-y-1 text-sm opacity-90">
+                        <li>✓ Blue to purple gradient theme</li>
+                        <li>✓ Card-based layouts with hover effects</li>
+                        <li>✓ Color-coded categories and status badges</li>
+                        <li>✓ Clean, minimalist interface</li>
+                        <li>✓ Consistent iconography (Font Awesome)</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold mb-2">Key Features Shown</h3>
+                    <ul class="space-y-1 text-sm opacity-90">
+                        <li>✓ All 50 decision models organized by category</li>
+                        <li>✓ Interactive SWOT analysis forms</li>
+                        <li>✓ User dashboard with statistics</li>
+                        <li>✓ Mobile responsive design</li>
+                        <li>✓ Search and filter capabilities</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
